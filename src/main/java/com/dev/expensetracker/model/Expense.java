@@ -10,6 +10,6 @@ public class Expense {
     String name;
     String description;
     String date;
-    Enum<Category> category;
+    Category category;
     double amount;
 }
