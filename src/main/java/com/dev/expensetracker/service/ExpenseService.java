@@ -9,7 +9,7 @@ public interface ExpenseService {
 
     void addExpense(Expense expense);
 
-    Expense getExpenseById();
+    Expense getExpenseById(Long id);
 
     List<Expense> getAllExpenses();
 

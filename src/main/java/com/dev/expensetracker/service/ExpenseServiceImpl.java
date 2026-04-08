@@ -31,18 +31,43 @@ public class ExpenseServiceImpl implements ExpenseService {
     }
 
     @Override
-    public Expense getExpenseById() {
-        return null;
+    public Expense getExpenseById(Long id) {
+        return repo.findById(id)
+                .map(entity -> 
+                        Expense.builder()
+                            .id(entity.getId())
+                            .name(entity.getName())
+                            .description(entity.getDescription())
+                            .date(entity.getDate())
+                            .category(entity.getCategory())
+                            .amount(entity.getAmount())
+                            .build()
+                ).orElse(null);
     }
 
     @Override
     public List<Expense> getAllExpenses() {
-        return List.of();
+
+        return repo.findAll()
+                .stream()
+                .map(entity ->
+                        Expense.builder()
+                                .id(entity.getId())
+                                .name(entity.getName())
+                                .description(entity.getDescription())
+                                .date(entity.getDate())
+                                .category(entity.getCategory())
+                                .amount(entity.getAmount())
+                                .build()
+                ).toList();
     }
 
     @Override
     public double getTotalAmount() {
-        return 0;
+        List<Expense> expenseList = getAllExpenses();
+        return expenseList.stream()
+                .mapToDouble(Expense::getAmount)
+                .sum();
     }
 
     @Override

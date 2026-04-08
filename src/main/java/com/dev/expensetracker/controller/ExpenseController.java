@@ -5,10 +5,7 @@ import com.dev.expensetracker.service.ExpenseServiceImpl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -22,14 +19,21 @@ public class ExpenseController {
         return "Server is working on port = 8080 🚀";
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<Expense> getExpenseById(@PathVariable Long id) {
+        log.info("Expense requested for id: {}", id);
+        Expense response = expenseService.getExpenseById(id);
+        return ResponseEntity.ok(response);
+    }
+
     @PostMapping("/add")
     public ResponseEntity<Expense> addExpense(@RequestBody Expense expense) {
 
         System.out.println(expense);
         ResponseEntity<Expense> response = ResponseEntity.status(200).body(expense);
-        log.info("Added a new expense with id = {}", response.getBody().getId());
 
         expenseService.addExpense(expense);
+        log.info("Added a new expense with id = {}", response.getBody().getId());
 
         return ResponseEntity.status(200).body(expense);
     }
