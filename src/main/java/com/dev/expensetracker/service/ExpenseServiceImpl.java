@@ -5,44 +5,31 @@ import com.dev.expensetracker.model.Expense;
 import com.dev.expensetracker.repository.ExpenseRepository;
 import com.dev.expensetracker.repository.entity.ExpenseEntity;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class ExpenseServiceImpl implements ExpenseService {
 
     private final ExpenseRepository repo;
+    private final ModelMapper modelMapper;
 
     @Override
     public void addExpense(Expense expense) {
 
-        ExpenseEntity entity = ExpenseEntity.builder()
-                .id(expense.getId())
-                .amount(expense.getAmount())
-                .category(expense.getCategory())
-                .date(expense.getDate())
-                .description(expense.getDescription())
-                .name(expense.getName())
-                .build();
-
+        ExpenseEntity entity = modelMapper.map(expense, ExpenseEntity.class);
         repo.save(entity);
     }
 
     @Override
     public Expense getExpenseById(Long id) {
-        return repo.findById(id)
-                .map(entity -> 
-                        Expense.builder()
-                            .id(entity.getId())
-                            .name(entity.getName())
-                            .description(entity.getDescription())
-                            .date(entity.getDate())
-                            .category(entity.getCategory())
-                            .amount(entity.getAmount())
-                            .build()
-                ).orElse(null);
+
+        Optional<ExpenseEntity> expense = repo.findById(id);
+        return modelMapper.map(expense, Expense.class);
     }
 
     @Override
@@ -50,16 +37,10 @@ public class ExpenseServiceImpl implements ExpenseService {
 
         return repo.findAll()
                 .stream()
-                .map(entity ->
-                        Expense.builder()
-                                .id(entity.getId())
-                                .name(entity.getName())
-                                .description(entity.getDescription())
-                                .date(entity.getDate())
-                                .category(entity.getCategory())
-                                .amount(entity.getAmount())
-                                .build()
-                ).toList();
+                .map(e ->
+                    modelMapper.map(e, Expense.class)
+                )
+                .toList();
     }
 
     @Override

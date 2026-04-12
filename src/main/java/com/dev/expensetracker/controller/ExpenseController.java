@@ -7,6 +7,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @Slf4j
@@ -29,12 +31,17 @@ public class ExpenseController {
     @PostMapping("/add")
     public ResponseEntity<Expense> addExpense(@RequestBody Expense expense) {
 
-        System.out.println(expense);
         ResponseEntity<Expense> response = ResponseEntity.status(200).body(expense);
-
         expenseService.addExpense(expense);
         log.info("Added a new expense with id = {}", response.getBody().getId());
 
         return ResponseEntity.status(200).body(expense);
+    }
+
+    @GetMapping("/getAll")
+    public List<Expense> getAllExpense() {
+        List<Expense> allExp = expenseService.getAllExpenses();
+        log.info("Fetched all the expense with expense size : {}", allExp.size());
+        return allExp;
     }
 }
