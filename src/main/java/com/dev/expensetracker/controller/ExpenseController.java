@@ -44,4 +44,15 @@ public class ExpenseController {
         log.info("Fetched all the expense with expense size : {}", allExp.size());
         return allExp;
     }
+
+    @DeleteMapping("/deleteById/{id}")
+    public Expense deleteById(@PathVariable long id) {
+        return expenseService.deleteExpenseById(id);
+    }
+
+    @PutMapping("/update/{id}")
+    public ResponseEntity<Expense> updateById(@RequestBody Expense newExpense) {
+        Expense expense = expenseService.updateById(newExpense);
+        return ResponseEntity.ok(expense);
+    }
 }

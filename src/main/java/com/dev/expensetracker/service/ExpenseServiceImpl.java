@@ -57,4 +57,32 @@ public class ExpenseServiceImpl implements ExpenseService {
 
 
     }
+
+    @Override
+    public Expense deleteExpenseById(long id) {
+
+        Optional<ExpenseEntity> expense = repo.findById(id);
+
+        if (expense.isPresent()) {
+            repo.deleteById(id);
+        }
+        return modelMapper.map(expense, Expense.class);
+    }
+
+    @Override
+    public Expense updateById(Expense newExpense) {
+        
+        ExpenseEntity entity = repo.findById(newExpense.getId())
+                .orElseThrow(() -> new RuntimeException("Expense not found"));
+
+        entity.setAmount(newExpense.getAmount());
+        entity.setDate(newExpense.getDate());
+        entity.setCategory(newExpense.getCategory());
+        entity.setName(newExpense.getName());
+        entity.setDescription(newExpense.getDescription());
+
+        repo.save(entity);
+
+        return modelMapper.map(entity, Expense.class);
+    }
 }

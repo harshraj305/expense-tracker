@@ -16,4 +16,8 @@ public interface ExpenseService {
     double getTotalAmount();
 
     List<Expense> getExpenseByCategory(Category category);
+
+    Expense deleteExpenseById(long id);
+
+    Expense updateById(Expense newExpense);
 }
