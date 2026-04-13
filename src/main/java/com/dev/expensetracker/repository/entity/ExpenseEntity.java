@@ -1,9 +1,7 @@
 package com.dev.expensetracker.repository.entity;
 
 import com.dev.expensetracker.model.Category;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 
 @Table(name="EXPENSE")
@@ -20,6 +18,7 @@ public class ExpenseEntity {
     String name;
     String description;
     String date;
+    @Enumerated(EnumType.STRING)
     Category category;
     double amount;
 }
